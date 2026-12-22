@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REC Buddy — Raghu Engineering College Official Student FAQ Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">REC</div>
+        <div>
+          <div class="brand-title">REC Buddy</div>
+          <div class="brand-subtitle">Raghu Engineering College</div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <span>＋</span> New Conversation
+      </button>
+
+      <div class="trust-box">
+        <div><strong>📄 Official Docs Only</strong> — Never guesses</div>
+        <div><strong>🌐 English + Telugu/Tenglish</strong> — Meaning search</div>
+        <div><strong>🛡️ Privacy First</strong> — No Aadhaar/passwords</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Browse Topics</div>
+        <div class="category-list" id="categoryList"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">Official Contacts</div>
+        <div class="contact-card">
+          <div><strong>Admissions:</strong> +91 9515127092</div>
+          <div><strong>Placements:</strong> +91 8297355115</div>
+          <div><strong>Office:</strong> 08922-248001</div>
+          <div><strong>Email:</strong> info@raghuenggcollege.in</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action-btn staff-btn" id="openAdminBtn">
+          <span>⚙️</span> Staff: Update Documents
+        </button>
+        <a class="sidebar-action-btn link-btn" href="/" id="backToPortalLink">
+          <span>🌐</span> College Portal Website
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="Open menu">☰</button>
+          <div class="bot-avatar header-avatar" aria-hidden="true">🤖</div>
+          <div>
+            <h1 class="chat-title">REC Official Student Assistant</h1>
+            <div class="status-row">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusText">Connecting...</span>
+              <span class="badge-pill" id="faqCountBadge">50 FAQs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="statsBtn" title="View Analytics & Review Queue" aria-label="View analytics">📊</button>
+          <button class="icon-btn" id="exportBtn" title="Export Chat" aria-label="Export chat">⬇️</button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark Mode" aria-label="Toggle theme">🌙</button>
+        </div>
+      </header>
+
+      <!-- Privacy Notice Bar -->
+      <div class="privacy-bar">
+        <span>🛡️ <strong>Privacy Protected:</strong> Answers come only from official college documents. Never share Aadhaar, passwords, OTPs, or personal details.</span>
+      </div>
+
+      <!-- Offline Banner -->
+      <div class="mode-banner" id="modeBanner" hidden>
+        <span>⚡ Standalone preview mode. Run <code>python backend/app.py</code> for all 50 official FAQs, semantic embeddings, privacy redaction &amp; staff updates.</span>
+      </div>
+
+      <!-- Messages -->
+      <section class="messages-container" id="messagesContainer" aria-live="polite">
+        <div class="welcome-card" id="welcomeCard">
+          <div class="welcome-badge">NAAC A+ • Autonomous • JNTU-GV • Telegram Ready</div>
+          <h2>Hello! I’m REC Buddy 👋</h2>
+          <p>
+            Ask in <strong>English</strong>, <strong>Tenglish</strong>, or <strong>Telugu</strong>. Every answer comes strictly from verified <strong>Raghu Engineering College</strong> documents — if I don’t know, I’ll say <em>“Please contact the office.”</em>
+          </p>
+          <div class="starter-grid">
+            <button class="starter-chip" data-query="What B.Tech courses are offered at Raghu Engineering College?">
+              <span class="chip-icon">🎓</span>
+              <span>
+                <strong>Courses &amp; Branches</strong>
+                <small>B.Tech, CSE specializations &amp; M.Tech</small>
+              </span>
+            </button>
+            <button class="starter-chip" data-query="btech fee entha">
+              <span class="chip-icon">🌐</span>
+              <span>
+                <strong>Try Tenglish: “btech fee entha”</strong>
+                <small>Matches meaning, not exact words</small>
+              </span>
+            </button>
+            <button class="starter-chip" data-query="Tell me about placements and top recruiters">
+              <span class="chip-icon">💼</span>
+              <span>
+                <strong>Placements &amp; Packages</strong>
+                <small>Recruiters, training &amp; salary info</small>
+              </span>
+            </button>
+            <button class="starter-chip" data-query="ఫీజు ఎంత">
+              <span class="chip-icon">🗣️</span>
+              <span>
+                <strong>Try Telugu: “ఫీజు ఎంత”</strong>
+                <small>Multilingual embedding matcher</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Chips -->
+      <div class="suggestions-bar">
+        <button class="pill-chip" data-query="admission ela teskovali">Admissions (Tenglish)</button>
+        <button class="pill-chip" data-query="hostel ela untundi">Hostels</button>
+        <button class="pill-chip" data-query="bus timing eppudu">Bus Timings</button>
+        <button class="pill-chip" data-query="scholarship unda">Scholarships</button>
+        <button class="pill-chip" data-query="naac grade enti">NAAC A+</button>
+        <button class="pill-chip" data-query="Does this chatbot collect or store my personal details?">Privacy Policy</button>
+      </div>
+
+      <!-- Composer -->
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm" autocomplete="off">
+          <button type="button" class="icon-btn voice-btn" id="voiceBtn" title="Voice input" aria-label="Voice input">🎤</button>
+          <textarea
+            id="userInput"
+            rows="1"
+            maxlength="400"
+            placeholder="Ask in English, Tenglish ('hostel ela'), or Telugu ('ఫీజు ఎంత')..."
+            aria-label="Type your question"
+          ></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+            <span>Send</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">
+          Press <strong>Enter</strong> to send • Never type Aadhaar, passwords, or OTPs • Telegram bot ready in <code>backend/telegram_bot.py</code>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Staff Document Manager Modal -->
+  <div class="modal-overlay" id="adminModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">⚙️ Staff Panel — Update Official Documents</h3>
+        <button class="icon-btn" id="closeAdminModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="tabAdd">＋ Add FAQ</button>
+        <button class="tab-btn" data-tab="tabImport">📄 Import Circular (.txt)</button>
+        <button class="tab-btn" data-tab="tabManage">📝 Manage Existing</button>
+      </div>
+
+      <!-- Tab 1: Add / Edit FAQ -->
+      <form id="addFaqForm" class="modal-body tab-panel" data-panel="tabAdd">
+        <input type="hidden" id="editFaqId" value="" />
+        <p class="modal-note">Add or update an official answer. Embeddings rebuild automatically and students see the updated date.</p>
+        <div class="form-row">
+          <label>
+            Category
+            <select id="faqCategory" required>
+              <option value="Admissions">Admissions</option>
+              <option value="Courses">Courses</option>
+              <option value="Fees & Scholarships">Fees &amp; Scholarships</option>
+              <option value="Placements">Placements</option>
+              <option value="Hostel">Hostel</option>
+              <option value="Transport">Transport</option>
+              <option value="Campus Life">Campus Life</option>
+              <option value="Academics">Academics</option>
+              <option value="Contact">Contact</option>
+              <option value="Privacy & Safety">Privacy &amp; Safety</option>
+              <option value="Official Notice">Official Notice</option>
+            </select>
+          </label>
+          <label>
+            Official Source Document
+            <input type="text" id="faqSource" placeholder="e.g. Exam Cell Circular Dec 2026" />
+          </label>
+        </div>
+        <label>
+          Question
+          <input type="text" id="faqQuestion" required placeholder="e.g. When is the annual tech fest conducted?" />
+        </label>
+        <label>
+          Alternate / Tenglish Ways Students Ask (one per line, optional)
+          <textarea id="faqAlts" rows="2" placeholder="tech fest eppudu&#10;annual fest dates"></textarea>
+        </label>
+        <label>
+          Keywords (comma separated)
+          <input type="text" id="faqKeywords" placeholder="e.g. fest, event, hackathon, technical" />
+        </label>
+        <label>
+          Official Answer
+          <textarea id="faqAnswer" rows="3" required placeholder="Write the verified answer from official college documents..."></textarea>
+        </label>
+        <div class="modal-feedback" id="adminFeedback" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="resetEditBtn">Clear</button>
+          <button type="submit" class="btn-primary" id="saveFaqBtn">Save Official FAQ</button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Import Document -->
+      <form id="importDocForm" class="modal-body tab-panel" data-panel="tabImport" hidden>
+        <p class="modal-note">
+          Upload a <code>.txt</code> / <code>.md</code> file or paste official Q&amp;A blocks below using this simple format:<br />
+          <code>Q: Question here?</code><br />
+          <code>A: Official answer here.</code>
+        </p>
+        <div class="form-row">
+          <label>
+            Category
+            <input type="text" id="importCategory" value="Official Notice" required />
+          </label>
+          <label>
+            Document Source Name
+            <input type="text" id="importSource" value="Uploaded Circular" required />
+          </label>
+        </div>
+        <label>
+          Choose .txt / .md file (optional)
+          <input type="file" id="importFile" accept=".txt,.md" />
+        </label>
+        <label>
+          Paste Q:/A: Content
+          <textarea id="importText" rows="6" required placeholder="Q: When do mid-term exams start?&#10;A: Check the Exam Cell circular posted on raghuenggcollege.com.&#10;&#10;Q: Who is the library coordinator?&#10;A: Please contact the Central Library desk or 08922-248001."></textarea>
+        </label>
+        <div class="modal-feedback" id="importFeedback" hidden></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Import &amp; Rebuild Embeddings</button>
+        </div>
+      </form>
+
+      <!-- Tab 3: Manage Existing -->
+      <div class="modal-body tab-panel" data-panel="tabManage" hidden>
+        <input type="search" id="manageSearch" placeholder="Filter official FAQs..." />
+        <div class="manage-list" id="manageList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div class="modal-overlay" id="statsModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+      <div class="modal-header">
+        <h3 id="statsModalTitle">📊 Live Analytics &amp; Staff Review Queue</h3>
+        <button class="icon-btn" id="closeStatsModal" aria-label="Close analytics">✕</button>
+      </div>
+      <div class="modal-body" id="statsBody">
+        <p class="modal-note">Loading metrics...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
