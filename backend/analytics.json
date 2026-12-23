@@ -1,0 +1,21 @@
+{
+  "total_queries": 15,
+  "helpful_count": 1,
+  "unhelpful_count": 0,
+  "privacy_blocked": 0,
+  "category_hits": {
+    "Fees & Scholarships": 5,
+    "Admissions": 2,
+    "Campus Life": 1,
+    "Academics": 1,
+    "Courses": 1,
+    "Transport": 2,
+    "Hostel": 1,
+    "Placements": 1,
+    "Official Fallback": 1
+  },
+  "faq_feedback": {},
+  "recent_unanswered": [
+    "i am dog"
+  ]
+}

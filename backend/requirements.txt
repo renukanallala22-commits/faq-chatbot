@@ -1,0 +1,7 @@
+# Optional! REC Buddy works RIGHT NOW with ZERO pip installs using built-in
+# multilingual hash embeddings + stdlib HTTP server + stdlib Telegram bot.
+#
+# NOTE: Do NOT install `sentence-transformers` on Vercel serverless functions —
+# PyTorch + transformers exceeds Vercel's bundle size limit.
+# For local neural multilingual embeddings only, run:
+#   pip install -r backend/requirements-optional.txt

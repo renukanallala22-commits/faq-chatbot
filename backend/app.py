@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlencode, urlparse
 
 from chatbot_engine import FAQChatbotEngine
 from privacy_guard import check_and_sanitize
@@ -37,8 +37,25 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 BACKEND_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 WEBSITE_DIR = ROOT_DIR / "website"
-FAQS_PATH = BACKEND_DIR / "faqs.json"
-STATS_PATH = BACKEND_DIR / "analytics.json"
+SEED_FAQS_PATH = BACKEND_DIR / "faqs.json"
+SEED_STATS_PATH = BACKEND_DIR / "analytics.json"
+
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+if IS_VERCEL:
+    import shutil
+    import tempfile
+
+    DATA_DIR = Path(tempfile.gettempdir()) / "rec-buddy"
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    FAQS_PATH = DATA_DIR / "faqs.json"
+    STATS_PATH = DATA_DIR / "analytics.json"
+    if not FAQS_PATH.exists() and SEED_FAQS_PATH.exists():
+        shutil.copyfile(SEED_FAQS_PATH, FAQS_PATH)
+    if not STATS_PATH.exists() and SEED_STATS_PATH.exists():
+        shutil.copyfile(SEED_STATS_PATH, STATS_PATH)
+else:
+    FAQS_PATH = SEED_FAQS_PATH
+    STATS_PATH = SEED_STATS_PATH
 
 state_lock = threading.Lock()
 start_time = time.time()
@@ -67,7 +84,10 @@ def load_stats() -> dict:
 
 
 def save_stats(stats: dict) -> None:
-    STATS_PATH.write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        STATS_PATH.write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
+    except OSError as exc:
+        print(f"[REC Buddy] Warning: could not persist analytics ({exc})")
 
 
 engine = FAQChatbotEngine(FAQS_PATH)
@@ -111,14 +131,25 @@ class RECHandler(BaseHTTPRequestHandler):
             raise ValueError("Invalid request body size")
         return json.loads(self.rfile.read(length).decode("utf-8"))
 
+    def _parsed_request(self):
+        parsed = urlparse(self.path)
+        qs = parse_qs(parsed.query, keep_blank_values=True)
+        override = qs.pop("__path", [None])[0]
+        if override:
+            path = unquote(override)
+            query = urlencode(qs, doseq=True)
+            parsed = parsed._replace(path=path, query=query)
+        else:
+            path = unquote(parsed.path)
+        return parsed, path
+
     def do_OPTIONS(self) -> None:
         self.send_response(HTTPStatus.NO_CONTENT)
         self._set_cors()
         self.end_headers()
 
     def do_GET(self) -> None:
-        parsed = urlparse(self.path)
-        path = unquote(parsed.path)
+        parsed, path = self._parsed_request()
 
         if path == "/api/health":
             self._send_json({
@@ -202,8 +233,7 @@ class RECHandler(BaseHTTPRequestHandler):
         self._send_file(FRONTEND_DIR, path)
 
     def do_POST(self) -> None:
-        parsed = urlparse(self.path)
-        path = parsed.path
+        parsed, path = self._parsed_request()
 
         try:
             data = self._read_json_body()
@@ -300,11 +330,11 @@ class RECHandler(BaseHTTPRequestHandler):
         self._send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
 
     def do_PUT(self) -> None:
-        parsed = urlparse(self.path)
-        if not parsed.path.startswith("/api/faqs/"):
+        parsed, path = self._parsed_request()
+        if not path.startswith("/api/faqs/"):
             self._send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
             return
-        faq_id = parsed.path[len("/api/faqs/"):].strip("/")
+        faq_id = path[len("/api/faqs/"):].strip("/")
         try:
             data = self._read_json_body()
         except Exception as exc:
@@ -318,11 +348,11 @@ class RECHandler(BaseHTTPRequestHandler):
         self._send_json({"status": "updated", "faq": updated})
 
     def do_DELETE(self) -> None:
-        parsed = urlparse(self.path)
-        if not parsed.path.startswith("/api/faqs/"):
+        parsed, path = self._parsed_request()
+        if not path.startswith("/api/faqs/"):
             self._send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
             return
-        faq_id = parsed.path[len("/api/faqs/"):].strip("/")
+        faq_id = path[len("/api/faqs/"):].strip("/")
         with state_lock:
             deleted = engine.delete_faq(faq_id)
         if not deleted:

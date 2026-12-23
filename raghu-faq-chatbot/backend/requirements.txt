@@ -1,6 +1,0 @@
-# Optional! REC Buddy works RIGHT NOW with ZERO pip installs using built-in
-# multilingual hash embeddings + stdlib HTTP server + stdlib Telegram bot.
-#
-# Install this ONLY if you want to upgrade to neural multilingual embeddings
-# (supports Telugu, Hindi, Tamil, English & mixed Tenglish with even higher accuracy):
-sentence-transformers>=2.7.0

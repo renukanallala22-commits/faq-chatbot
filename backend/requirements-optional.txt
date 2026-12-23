@@ -1,0 +1,2 @@
+# Optional local-only upgrade for neural multilingual embeddings (too large for Vercel serverless).
+sentence-transformers>=2.7.0
