@@ -6,8 +6,7 @@ __pycache__/
 venv/
 env/
 
-# Vercel build output / local state
-public/
+# Vercel local state
 .vercel/
 
 # Environment / Secrets

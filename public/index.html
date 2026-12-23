@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raghu Engineering College — Student Help Portal &amp; AI FAQ Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="crest">REC</span>
+        <span>
+          <strong>Raghu Engineering College</strong>
+          <small>Student Help Portal • Visakhapatnam</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#programs">Programs</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#placements">Placements</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="/chat/" class="btn btn-accent nav-cta" id="openFullChatLink">Launch Chatbot →</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill-badge">NAAC A+ Grade • Autonomous • Affiliated to JNTU-GV</span>
+        <h1>Instant Answers for Every <span>REC Student</span></h1>
+        <p>
+          Explore B.Tech &amp; M.Tech programs, fee structures, scholarships, placements, hostel details, and bus routes—or chat 24/7 with <strong>REC Buddy</strong>, our intelligent student FAQ assistant.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-accent btn-lg" id="heroAskBtn">💬 Ask REC Buddy Now</button>
+          <a href="#faqs" class="btn btn-outline btn-lg">Browse All FAQs</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="dot green"></span>
+          <span>Live Campus Quick Facts</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <strong>50 FAQs</strong>
+            <span>Official College Docs</span>
+          </div>
+          <div class="metric">
+            <strong>TE + EN</strong>
+            <span>Sentence Embeddings</span>
+          </div>
+          <div class="metric">
+            <strong>🛡️ Safe</strong>
+            <span>Zero Personal Data</span>
+          </div>
+          <div class="metric">
+            <strong>Telegram</strong>
+            <span>+ Web Portal Ready</span>
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          <span>Try asking:</span>
+          <button class="mini-prompt" data-query="What is the B.Tech tuition fee structure?">Fees</button>
+          <button class="mini-prompt" data-query="Tell me about placements and top recruiters">Placements</button>
+          <button class="mini-prompt" data-query="What bus routes does the college cover?">Bus Routes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section class="section" id="programs">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Academics</span>
+        <h2>Undergraduate &amp; Postgraduate Programs</h2>
+        <p>Industry-aligned engineering curricula approved by AICTE with NBA-accredited key branches.</p>
+      </div>
+      <div class="cards-grid cols-3">
+        <article class="info-card">
+          <div class="card-icon">💻</div>
+          <h3>CSE &amp; Specializations</h3>
+          <p>Core Computer Science &amp; Engineering plus high-demand tracks in AI &amp; ML, Data Science, Cyber Security, and IoT.</p>
+          <button class="card-link" data-ask="Are CSE specialization branches like AI/ML, Data Science, Cyber Security, and IoT available?">Ask about CSE →</button>
+        </article>
+        <article class="info-card">
+          <div class="card-icon">⚡</div>
+          <h3>Core Engineering (B.Tech)</h3>
+          <p>Electronics &amp; Communication (ECE), Electrical &amp; Electronics (EEE), Mechanical, and Civil Engineering with modern labs.</p>
+          <button class="card-link" data-ask="What B.Tech courses are offered at Raghu Engineering College?">View all branches →</button>
+        </article>
+        <article class="info-card">
+          <div class="card-icon">🎓</div>
+          <h3>M.Tech Programs</h3>
+          <p>Advanced postgraduate degrees in CSE, Power Electronics, Embedded Systems, Machine Design, and CAD/CAM.</p>
+          <button class="card-link" data-ask="What M.Tech postgraduate programs are available?">Ask about M.Tech →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placements Band -->
+  <section class="section alt-bg" id="placements">
+    <div class="container split-band">
+      <div>
+        <span class="eyebrow">Career Launchpad</span>
+        <h2>Training &amp; Placement Cell</h2>
+        <p class="lead">
+          Structured employability training begins in early semesters—covering aptitude, coding, DSA, soft skills, and mock interviews to prepare students for top product and IT recruiters.
+        </p>
+        <div class="recruiters">
+          <span>Amazon</span>
+          <span>Amadeus</span>
+          <span>HSBC</span>
+          <span>Pega Systems</span>
+          <span>Zoho</span>
+          <span>TCS</span>
+          <span>Infosys</span>
+          <span>Wipro</span>
+          <span>Cognizant</span>
+        </div>
+        <div class="split-actions">
+          <button class="btn btn-primary" data-ask="Tell me about placements and top recruiters">Ask Placement Bot</button>
+          <span class="helpline">📞 Placement Cell: <strong>+91 8297355115</strong></span>
+        </div>
+      </div>
+      <div class="highlight-panel">
+        <div class="highlight-stat">
+          <strong>12–44+ LPA</strong>
+          <span>High packages achieved historically across recruitment cycles</span>
+        </div>
+        <div class="divider"></div>
+        <div class="highlight-stat">
+          <strong>100% / 50%</strong>
+          <span>Merit tuition fee waivers for top AP EAPCET rankers (&lt; 3,000 / 3,000–5,000)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section class="section" id="facilities">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Campus Life</span>
+        <h2>Everything Students Need on Campus</h2>
+        <p>Comfortable infrastructure designed for learning, collaboration, and growth in Dakamarri, Visakhapatnam.</p>
+      </div>
+      <div class="cards-grid cols-3">
+        <article class="info-card compact">
+          <div class="card-icon">📚</div>
+          <h3>Central Library</h3>
+          <p>Technical textbooks, national &amp; international journals, NPTEL, and DELNET digital resources.</p>
+        </article>
+        <article class="info-card compact">
+          <div class="card-icon">🏠</div>
+          <h3>Boys &amp; Girls Hostels</h3>
+          <p>Separate AC &amp; Non-AC hostels with Wi-Fi, study desks, hygienic mess, and 24/7 security.</p>
+        </article>
+        <article class="info-card compact">
+          <div class="card-icon">🚌</div>
+          <h3>Transport Fleet</h3>
+          <p>Buses covering Visakhapatnam, Vizianagaram, and Srikakulam with morning pickups from 6:45 AM.</p>
+        </article>
+        <article class="info-card compact">
+          <div class="card-icon">📡</div>
+          <h3>24/7 Wi-Fi &amp; Labs</h3>
+          <p>Wi-Fi enabled campus with modern computer laboratories and departmental R&amp;D setups.</p>
+        </article>
+        <article class="info-card compact">
+          <div class="card-icon">🏋️</div>
+          <h3>Sports &amp; Gym</h3>
+          <p>Dedicated gymnasium plus indoor and outdoor sports grounds for student fitness and tournaments.</p>
+        </article>
+        <article class="info-card compact">
+          <div class="card-icon">🏥</div>
+          <h3>ATM, Dining &amp; Health</h3>
+          <p>On-campus ATM, cafeteria, RO water plants, and medical/first-aid support services.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Searchable FAQ Explorer -->
+  <section class="section alt-bg" id="faqs">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Knowledge Base</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Search verified answers live from the same backend powering REC Buddy.</p>
+      </div>
+      <div class="faq-controls">
+        <input type="search" id="faqSearch" placeholder="Search FAQs (e.g., EAMCET, hostel, fee, bus, NAAC)..." />
+        <div class="filter-pills" id="faqFilters"></div>
+      </div>
+      <div class="faq-list" id="faqList">
+        <p class="empty-msg">Loading FAQs...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Admissions &amp; Campus Contact</h2>
+        <p class="lead">Reach out to the Raghu Engineering College office directly or visit the official website for notifications.</p>
+        <ul class="contact-list">
+          <li><strong>📍 Address:</strong> Dakamarri, Bheemunipatnam Mandal, Visakhapatnam, Andhra Pradesh — 531162</li>
+          <li><strong>📞 Admissions:</strong> +91 9515127092, +91 9885766942</li>
+          <li><strong>💼 Placements:</strong> +91 8297355115</li>
+          <li><strong>☎️ Landline:</strong> 08922-248001 / 248002</li>
+          <li><strong>✉️ Email:</strong> info@raghuenggcollege.in</li>
+          <li><strong>🌐 Official Site:</strong> <a href="https://www.raghuenggcollege.com" target="_blank" rel="noopener noreferrer">www.raghuenggcollege.com</a></li>
+        </ul>
+      </div>
+      <div class="cta-box">
+        <h3>Built for Instant Student Help</h3>
+        <p>Open the full-screen REC Buddy chatbot for voice input, dark mode, live analytics, and adding new FAQs during your demo.</p>
+        <a href="/chat/" class="btn btn-accent btn-lg" id="ctaFullChat">Open Full Chatbot Workspace →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Raghu Engineering College Student FAQ Portal — Hackathon Project</span>
+      <span>Data sourced from public official info • Always confirm latest notifications at <a href="https://www.raghuenggcollege.com" target="_blank" rel="noopener noreferrer">raghuenggcollege.com</a></span>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Widget -->
+  <button class="chat-fab" id="chatFab" aria-label="Open REC Buddy chat">
+    <span class="fab-icon">💬</span>
+    <span class="fab-label">Ask REC Buddy</span>
+  </button>
+
+  <aside class="chat-widget" id="chatWidget" hidden aria-label="REC Buddy quick chat">
+    <div class="widget-header">
+      <div>
+        <strong>🤖 REC Buddy</strong>
+        <small>Instant Student FAQ Assistant</small>
+      </div>
+      <div class="widget-actions">
+        <a href="/chat/" title="Open Full Screen" aria-label="Open full screen">⤢</a>
+        <button id="closeWidgetBtn" title="Close" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+    <div class="widget-messages" id="widgetMessages">
+      <div class="w-msg bot">
+        Hi! 👋 Ask me anything about <strong>Raghu Engineering College</strong> — courses, fees, placements, hostels, or bus routes!
+      </div>
+    </div>
+    <div class="widget-chips">
+      <button data-q="What B.Tech courses are offered?">Courses</button>
+      <button data-q="What is the B.Tech tuition fee structure?">Fees</button>
+      <button data-q="Tell me about placements">Placements</button>
+      <button data-q="Hostel facilities and timings">Hostel</button>
+    </div>
+    <form class="widget-input" id="widgetForm">
+      <input type="text" id="widgetText" placeholder="Type your question..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
